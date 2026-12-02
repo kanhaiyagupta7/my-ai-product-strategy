@@ -10,7 +10,7 @@
 
 ## Scores
 
-### Contextual Moat — __4/5
+### Contextual Moat — 4/5
 *Workflow depth × switching cost. Would users leave in a weekend if a competitor showed up?*
 
 **Score rationale:** Our product has a strong contextual advantage because it understands PBM-specific business processes, claims rules, rejection codes, formulary requirements, and historical resolution patterns. As the solution becomes integrated into daily pharmacy operations, switching to another platform would require workflow changes, system integration, user training, and validation of business rules. However, competitors with established PBM platforms could potentially replicate these capabilities.
@@ -29,7 +29,7 @@ Our product has a strong potential data advantage because it uses PBM-specific i
 
 ---
 
-### Platform Exposure — _4/5
+### Platform Exposure — 4/5
 *Encroachment risk × pivot speed. If Apple/Google/OpenAI ships your hero feature native — then what?*
 
 **Score rationale:** 
