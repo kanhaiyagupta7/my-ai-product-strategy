@@ -10,7 +10,7 @@
 
 ## Scores
 
-### Contextual Moat — __/5
+### Contextual Moat — __4/5
 *Workflow depth × switching cost. Would users leave in a weekend if a competitor showed up?*
 
 **Score rationale:**
@@ -19,7 +19,7 @@
 
 ---
 
-### Data Advantage — __/5
+### Data Advantage — _4_/5
 *Proprietary signal that compounds with usage. What do you see that OpenAI doesn't?*
 
 **Score rationale:**
@@ -28,7 +28,7 @@
 
 ---
 
-### Platform Exposure — __/5
+### Platform Exposure — __4/5
 *Encroachment risk × pivot speed. If Apple/Google/OpenAI ships your hero feature native — then what?*
 
 **Score rationale:**
