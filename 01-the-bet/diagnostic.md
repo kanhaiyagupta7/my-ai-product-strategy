@@ -29,7 +29,7 @@ Our product has a strong potential data advantage because it uses PBM-specific i
 
 ---
 
-### Platform Exposure — 3.5/5
+### Platform Exposure — 3/5
 *Encroachment risk × pivot speed. If Apple/Google/OpenAI ships your hero feature native — then what?*
 
 **Score rationale:** 
