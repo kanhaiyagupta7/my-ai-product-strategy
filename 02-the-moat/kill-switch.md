@@ -4,8 +4,8 @@
 
 | Dimension | Current State | Risk Level | 48-Hour Action |
 |-----------|--------------|------------|---------------|
-| **Provider** | No model vendor today. Rules run in the browser, and the page is hosted as a Claude artifact.| L today, H once an LLM reads plan documents| Name one primary and one backup provider. Keep an exported copy of the page in your own repo.|
-| **Abstraction** | Rules and thresholds are hardcoded in the page script. There is no model-call layer. | M|Move rules into a config object. Define one analyzeClaim(claim) that returns decision, confidence and findings, so any engine can plug in. |
+| **Provider** | No model vendor today, this is based on synthetic data and rule | L today, H once an LLM reads plan documents| Name one primary and one backup provider. Keep an exported copy of the page in your own repo.|
+| **Abstraction** | Rules and thresholds are hardcoded . There is no model-call layer. | M|Move rules into a config object. Define one analyzeClaim(claim) that returns decision, confidence and findings, so any engine can plug in. |
 | **Routing** |One path, no fallback.	 |  M | Clean claims go to rules, document-reading goes to the model. If the model is down, fall back to rules plus "needs human review."|
 | **Eval** | Three sample claims checked by eye. No scored test set.| H  |Build a golden set of 50 claims with expected decisions from your override log, plus a scorer. A swap only ships if it matches current accuracy. |
 
