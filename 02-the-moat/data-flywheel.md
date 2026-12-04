@@ -14,7 +14,9 @@
 
 ### Correction Loop - 4/5
 **What you capture today:**
+Every accept and every override of an AI recommendation, with the examiner, member, recommendation and a reason (wrong amount, document actually received, not a duplicate, policy exception, other).
 **How it compounds:**
+Each override lowers confidence by 4 points on that type of recommendation, for every examiner, and the finding says why. The more examiners correct, the better the confidence scores match reality, and the reason codes show which rules need fixing first.
 
 ### Preference Loop - 4/5
 **What you capture today:**
@@ -22,15 +24,21 @@
 
 ### Domain Context Loop - 3/5
 **What you capture today:**
+Each examiner's draft message tone and escalation threshold, saved per examiner and applied to every analysis.
 **How it compounds:**
+Each examiner gets output that fits how they work, so they edit drafts less and override fewer flags. Preferences stay personal and don't affect other examiners.
 
 ### Network Loop - 4/5
 **What you capture today:**
+Plan coverage rules, document requirements by service type, the duplicate window, authority limits and the annual maximum, with a source citation on every finding.
 **How it compounds:**
+Each override reason points to a specific rule or source clause that needs refinement, so the rule base improves from real use. Citations make each finding auditable.
 
 **Total Flywheel Score: 15/20**
 **Weakest Loop:**
+Claims reviewed by every examiner, team override counts and service-level patterns, such as which documents are most often missing.
 **Fix for weakest loop:**
+One examiner's override lowers confidence for the whole team, and a claim reviewed by one examiner is caught as a possible duplicate when another reviews it. Every new examiner makes the shared checks more accurate.
 
 ---
 
