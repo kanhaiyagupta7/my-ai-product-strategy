@@ -19,7 +19,7 @@
 
 ---
 
-### Data Advantage — _4_/5
+### Data Advantage — 3.5/5
 *Proprietary signal that compounds with usage. What do you see that OpenAI doesn't?*
 Our product has a strong potential data advantage because it uses PBM-specific information, including historical pharmacy claims, rejection codes, formulary requirements, eligibility information, and previously resolved claim scenarios. Unlike general-purpose AI models, our solution can use authorized, validated domain-specific data to provide more accurate and relevant recommendations. Over time, approved user feedback and resolution outcomes can help improve the quality of recommendations. However, this advantage depends on data quality, access rights, privacy, and continuous validation.
 
@@ -29,7 +29,7 @@ Our product has a strong potential data advantage because it uses PBM-specific i
 
 ---
 
-### Platform Exposure — 4/5
+### Platform Exposure — 3.5/5
 *Encroachment risk × pivot speed. If Apple/Google/OpenAI ships your hero feature native — then what?*
 
 **Score rationale:** 
