@@ -44,10 +44,13 @@
 ## Cascading Strategy
 <!-- Cheap model → frontier model routing logic -->
 
-**Triage model:**
-**Frontier model:**
-**Routing rule:**
-**Expected cascade ratio:**
+**Triage model:Small (Haiku-class). Sees every claim. Extracts fields, checks documents, checks duplicates, returns a confidence score and a route.
+**Frontier model:Frontier (Opus-class). Sees only the claims routed to it. Reasons over full claim history and policy documents.
+**Routing rule:
+Stay on Small: all required documents present, in-network, no duplicate flag, billed amount below the examiner's escalation threshold, annual benefit use below 60%, triage confidence at or above 90%.
+Route to Mid: missing documents, out-of-network provider, annual benefit use 60–85%, or triage confidence below 90%.
+Route to Frontier: possible duplicate, billed amount above the examiner's escalation threshold, annual benefit use above 85%, conflicting documents or a policy exception, or Mid confidence below 80%.
+**Expected cascade ratio:60% / 40% (stays on Small vs. escalates). Of the 40%: 32% Mid, 8% Frontier.
 
 ## Pricing Model
 
