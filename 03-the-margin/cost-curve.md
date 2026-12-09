@@ -1,5 +1,7 @@
 # Cost Curve & Pricing Strategy
 
+##Packaging decision block
+
 |  Category | Features |
 |--------------|----------------|
 | Leader  |AI recommendation (Approve / Pend / Hold / Escalate) with confidence | 
