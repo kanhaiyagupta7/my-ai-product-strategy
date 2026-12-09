@@ -86,3 +86,124 @@ Cascade saves about 25% against all-Mid and about 74% against all-Frontier on mo
 3. Examiner overrides by route. If overrides on the Small path exceed target, tighten the rule before cutting cost further.
 4. Requests per examiner per month, to replace the 1,000 estimate.
 5. Re-escalations from Mid to Frontier (not priced in; expected to add well under $1 per user per month).
+
+## 8. Pricing model
+
+Numbers marked (A) are assumptions to replace with pilot data.
+
+### 8.1 Strategy
+
+Mine: **Maximize (Microsoft style).** Land with one bundled per-seat price, then expand through add-ons and usage. The learning loop raises switching cost over time, which is what makes expansion possible.
+
+- Not Penetrate: per-seat peers already sit at $200–500, so a low-price war caps the upside.
+- Not Skim: there is no proven premium yet and no brand to charge it on.
+
+### 8.2 Unit of work
+
+Unit: **one claim decisioned** (a claim that receives an AI recommendation). Re-analysis of the same claim is not billed again.
+
+- Matches how per-claim peers price ($2–5 per claim).
+- Maps to the customer's own metric, not to tokens.
+- One claim is about 1.25 requests, so 800 claims is about 1,000 requests (A).
+
+### 8.3 Structure
+
+| Part | Price | What it covers |
+| --- | --- | --- |
+| Base | **$200 per user per month** | Includes 500 claims decisioned and the bundled leader features: recommendation, duplicate detection, missing-document check, draft message, cited findings |
+| Usage | **$0.15 per claim** beyond 500 | Protects margin on heavy users |
+| Add-on: Learning and Governance (A) | +$40 per user per month | Learning loop, team insights, escalation controls |
+| Add-on: Knowledge Connector (A) | Priced per client after pilot | Client's own plan documents and fee schedules |
+
+At 800 claims per user per month: $200 + (300 × $0.15) = **$245 per user per month**, or about $0.31 per claim.
+
+### 8.4 Labor test
+
+| Input | Value |
+| --- | --- |
+| Examiner fully loaded cost | $45 per hour (A) |
+| Claims per examiner per month | 800 (A) |
+| Manual cost per claim | $45 × 168 hours ÷ 800 = $9.45 |
+| Time saved with AI | 35% (A) |
+| Labor value per claim | $3.31 |
+| Labor value per examiner per month | **$2,646** |
+
+The $245 price captures about 9% of the labor value it creates. That is a deliberate discount, not a giveaway. The giveaway risk is unlimited usage: a heavy user can cost far more than average (see 8.6).
+
+### 8.5 Proof to collect
+
+The template's benchmark: GitHub Copilot at $19 per user is 4.75x a base SaaS seat, justified by 55% faster work. Our equivalent proof is measured in the pilot:
+
+1. Minutes per claim, before and after.
+2. Override rate on the Small and Mid paths.
+3. Duplicate payments caught, in dollars.
+
+If measured time saved beats the 35% assumption, move the base toward $250–300 (raise price on proven value).
+
+### 8.6 Current vs proposed
+
+**Current pricing:** none. ClaimPilot is a prototype.
+
+**Competitor reference**
+
+| Reference | Model | Price |
+| --- | --- | --- |
+| Per-seat claims platforms | Seat | $200–500 per user per month |
+| Per-claim AI vendors | Per claim | $2–5 per claim |
+| Claimable | Seat, unlimited claims | $79, $129, $239 per user per month |
+| Benekiva | Platform | From $2,500 per month |
+| Salesforce Claims Management | Credits | $50,000 per 50K credits |
+| Claim Shift | Usage | Per request, one request per claim |
+
+**Proposed AI pricing:** $200 base per user per month with 500 claims included, $0.15 per claim beyond that, add-ons on top. Effective price is about $0.31 per claim at 800 claims, well under the $2–5 per-claim peers.
+
+### 8.7 Model choice: seat / usage / outcome / hybrid
+
+All-in COGS is $25.34 per user per month at 1,000 requests (800 claims). Stress case: 3x usage (2,400 claims, 3,000 requests) and 3x cost per request, so COGS is about $228.
+
+| Model | Revenue at 800 claims | GM % | Revenue at 2,400 claims | GM % under stress | Fit |
+| --- | --- | --- | --- | --- | --- |
+| Seat only, flat $250 | $250 | 90% | $250 | 9% | Predictable, but unprotected from heavy users |
+| Usage only, $0.31 per claim | $248 | 90% | $744 | 69% | Aligns cost, but buyer bills swing and there is no committed revenue |
+| **Hybrid, $200 + $0.15 beyond 500** | **$245** | **90%** | **$485** | **53%** | **Chosen: predictable base, protected margin** |
+| Outcome (per duplicate caught or share of savings) | n/a | n/a | n/a | n/a | Best value alignment; needs measurement, so phase 2 |
+
+**Model: hybrid** (seat base with included claims, usage overage, outcome-based add-on later).
+
+### 8.8 Next steps
+
+1. Replace the (A) inputs with pilot data: loaded examiner cost, claims per month, minutes saved.
+2. Test the included-claims threshold (500) against real claim distributions.
+3. Re-run the stress table when the cascade ratio in section 5 is measured.
+
+## 9. Board one-pager: before vs after
+
+A 50-seat customer, per month. Assumptions (A): 50 seats; $100 per seat for the non-AI product; $8 per seat of platform COGS (top of the $5–8 range in the Module 3 material). AI COGS comes from sections 3–4 and the hybrid price from section 8. Platform COGS is added to the AI side so the comparison is like for like, which is why the after margin here is 86.4% instead of the roughly 90% in section 8 (that figure counted AI COGS only).
+
+|  | Before: traditional SaaS | After: AI-powered |
+| --- | --- | --- |
+| Revenue | $100 per seat × 50 seats = **$5,000** | $200 base + $0.15 × claims beyond 500, per seat. At 800 claims that is $245 per seat × 50 = **$12,250** |
+| COGS | **$400** (fixed, $8 per seat) | **$1,667** (variable, $33.34 per seat: $25.34 AI + $8 platform) |
+| Gross profit | $4,600 | $10,583 |
+| Gross margin | **92.0%** | **86.4%** |
+
+**Net margin shift**
+
+- Δ margin %: **−5.6 points** (92.0% to 86.4%)
+- Δ gross $: **+$5,983 per month** (+130%, about +$71.8K per year)
+
+**Narrative**
+
+- **Why margin % moves:** the AI adds about $25 per seat of variable cost on top of a near-fixed $8, so margin percentage falls. Revenue per seat rises from $100 to $245 because the product now does the work: examiner time saved is worth about $2,646 per month (section 8.4) and the price captures about 9% of it.
+- **Gross $ and NRR wins:** gross profit more than doubles. Revenue grows with claim volume through usage pricing, and the Learning and Governance add-on (+$40 per seat, +$2,000 per month at 50 seats) adds expansion. The learning loop also raises switching cost, which supports retention.
+- **Hedge:** 500 included claims plus the $0.15 overage stop heavy users from eroding margin, and the 60/32/8 cascade keeps average cost low.
+
+**Stress check (After, 50 seats)**
+
+| Scenario | Gross profit | Gross margin |
+| --- | --- | --- |
+| 3x cost per request | $8,049 | 65.7% |
+| 3x usage and 3x cost, hybrid pricing | $12,447 | 51.3% |
+| 3x usage and 3x cost, flat $250 seat | $697 | 5.6% |
+
+Trigger from the Module 3 material: if gross margin falls below 40%, fix architecture and pricing, not growth alone. The hybrid plan keeps clear headroom above that line in every case tested.
