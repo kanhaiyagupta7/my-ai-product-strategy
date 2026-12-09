@@ -1,6 +1,6 @@
 # Cost Curve & Pricing Strategy
 
-##Packaging decision block
+## Packaging decision block
 
 |  Category | Features |
 |--------------|----------------|
