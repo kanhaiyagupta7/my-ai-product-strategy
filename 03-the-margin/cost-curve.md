@@ -43,6 +43,7 @@
 
 ## Cascading Strategy
 <!-- Cheap model → frontier model routing logic -->
+| Model| Value|
 |----------|---------|
 |**Triage model|Small (Haiku-class). Sees every claim. Extracts fields, checks documents, checks duplicates, returns a confidence score and a route.|
 |**Frontier model:|Frontier (Opus-class). Sees only the claims routed to it. Reasons over full claim history and policy documents.|
