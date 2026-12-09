@@ -63,7 +63,6 @@ Blended|		|||	100%	|$0.0203|
 |Number|Value|
 |----------------|-------------|
 |1. Pick your strategy|Land with one bundled seat price, then expand through add-ons and usage. Not Penetrate: per-seat peers already sit at $200-500. Not Skim: no proven premium yet.
-|
 |2. Name the unit of work|A claim that receives an AI recommendation. Re-analysis of the same claim is not billed again. Matches how per-claim peers price.|
 |3. Set the structure|Base ($/user/month)	$200	Includes the bundled leader features: recommendation, duplicate detection, missing-document check, draft message, cited findings.
 Claims included in base	500	
