@@ -9,16 +9,17 @@
 | Killer |Feedback loop: overrides lower confidence for every examiner | 
 
 
+
 ## Cost Model
 
 | Cost Category | Per-User/Month | Notes |
 |--------------|----------------|-------|
-| Inference (primary model) | | |
-| Inference (cascading/triage) | | |
-| Infrastructure | | |
-| Data/storage | | |
-| Human-in-the-loop | | |
-| **Total AI COGS** | | |
+| Inference (primary model) | 1.0x| |
+| Inference (cascading/triage) | 0%| |
+| Infrastructure |8 | |
+| Data/storage | 3| |
+| Human-in-the-loop | 2| |
+| **Total AI COGS** | $80.00| |
 
 ## Cascading Strategy
 <!-- Cheap model → frontier model routing logic -->
