@@ -8,6 +8,7 @@
 | Filler  | Payment breakdown bar (billed, allowed, plan pays, member pays)| 
 | Killer |Feedback loop: overrides lower confidence for every examiner | 
 
+
 ## Cost Model
 
 | Cost Category | Per-User/Month | Notes |
