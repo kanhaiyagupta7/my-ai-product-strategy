@@ -53,7 +53,7 @@ Route to Frontier: possible duplicate, billed amount above the examiner's escala
 **Expected cascade ratio:60% / 40% (stays on Small vs. escalates). Of the 40%: 32% Mid, 8% Frontier.
 
 |Feature path|	Complexity	|Model tier	|Cost/req	|Volume %	|Weighted|
-----------------------------------------------------------------------------
+|----------------|-------------|------------|---------|----------|----------------|
 |Clean claims: intake, duplicate check, docs check, standard message|	Simple	|Small|	$0.0055	|60%	$0.0033|
 |Standard flags: missing docs, out-of-network, rising benefit use	|Medium	|Mid	|$0.0325|	32%	|$0.0104|
 |Complex: high value, duplicates, exceptions|	Complex	|Frontier	|$0.0830	|8%	|$0.0066|
