@@ -52,11 +52,11 @@ Route to Mid: missing documents, out-of-network provider, annual benefit use 60â
 Route to Frontier: possible duplicate, billed amount above the examiner's escalation threshold, annual benefit use above 85%, conflicting documents or a policy exception, or Mid confidence below 80%.
 **Expected cascade ratio:60% / 40% (stays on Small vs. escalates). Of the 40%: 32% Mid, 8% Frontier.
 
-eature path	Complexity	Model tier	Cost/req	Volume %	Weighted
-Clean claims: intake, duplicate check, docs check, standard message	Simple	Small	$0.0055	60%	$0.0033
-Standard flags: missing docs, out-of-network, rising benefit use	Medium	Mid	$0.0325	32%	$0.0104
-Complex: high value, duplicates, exceptions	Complex	Frontier	$0.0830	8%	$0.0066
-Blended				100%	$0.0203
+|Feature path|	Complexity	|Model tier	|Cost/req	|Volume %	|Weighted|
+|Clean claims: intake, duplicate check, docs check, standard message|	Simple	|Small|	$0.0055	|60%	$0.0033|
+|Standard flags: missing docs, out-of-network, rising benefit use	|Medium	|Mid	|$0.0325|	32%	|$0.0104|
+|Complex: high value, duplicates, exceptions|	Complex	|Frontier	|$0.0830	|8%	|$0.0066|
+Blended|			100%	|$0.0203|
 
 ## Pricing Model
 
