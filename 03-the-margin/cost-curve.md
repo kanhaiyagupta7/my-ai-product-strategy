@@ -60,10 +60,11 @@
 Blended|		|||	100%	|$0.0203|
 
 ## Pricing Model
-
-**Current pricing:**
-**Proposed AI pricing:**
-**Model:** seat-based / usage-based / outcome-based / hybrid
+| CPRICING MODEL|CAPTURE IN |
+|----------|---------|
+|**Current pricing:**||
+|**Proposed AI pricing:**||
+|**Model:** |seat-based / usage-based / outcome-based / hybrid|
 
 ## Stress Tests
 
