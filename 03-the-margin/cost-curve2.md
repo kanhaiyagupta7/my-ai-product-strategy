@@ -64,13 +64,14 @@ Blended|		|||	100%	|$0.0203|
 |----------------|-------------|
 |1. Pick your strategy|Land with one bundled seat price, then expand through add-ons and usage. Not Penetrate: per-seat peers already sit at $200-500. Not Skim: no proven premium yet.
 |2. Name the unit of work|A claim that receives an AI recommendation. Re-analysis of the same claim is not billed again. Matches how per-claim peers price.|
-|3. Set the structure|Base ($/user/month)	$200	Includes the bundled leader features: recommendation, duplicate detection, missing-document check, draft message, cited findings.
-Claims included in base	500	
-Usage ($/claim beyond included)	$0.15	
-Revenue per user per month at planned volume ($)	$245	At the claims per user set on Assumptions.
-Effective price per claim ($)	$0.31	Compare with $2-5 per claim for per-claim peers (Competitors sheet).
-Add-on: Learning and Governance ($/user/month)	$40	Killer features under the 70% rule: learning loop, team insights, escalation controls.
-Labor test: share of labor value captured	9.3%	Deliberate discount to the labor value created.|
+|3. Set the structure||
+Base ($/user/month)|	$200	Includes the bundled leader features: recommendation, duplicate detection, missing-document check, draft message, cited findings.|
+|Claims included in base	|500	|
+|Usage ($/claim beyond included)|	$0.15	|
+|Revenue per user per month at planned volume ($)|	$245	At the claims per user set on Assumptions.|
+|Effective price per claim ($)	|$0.31	Compare with $2-5 per claim for per-claim peers (Competitors sheet).|
+|Add-on: Learning and Governance ($/user/month)|	$40	Killer features under the 70% rule: learning loop, team insights, escalation controls.|
+|Labor test: share of labor value captured	|9.3%	Deliberate discount to the labor value created.|
 
 | CPRICING MODEL|CAPTURE IN |
 |----------|---------|
