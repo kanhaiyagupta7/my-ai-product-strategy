@@ -57,7 +57,7 @@ Route to Frontier: possible duplicate, billed amount above the examiner's escala
 |Clean claims: intake, duplicate check, docs check, standard message|	Simple	|Small|	$0.0055	|60%	$0.0033|
 |Standard flags: missing docs, out-of-network, rising benefit use	|Medium	|Mid	|$0.0325|	32%	|$0.0104|
 |Complex: high value, duplicates, exceptions|	Complex	|Frontier	|$0.0830	|8%	|$0.0066|
-Blended|			100%	|$0.0203|
+Blended|		|||	100%	|$0.0203|
 
 ## Pricing Model
 
