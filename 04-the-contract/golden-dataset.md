@@ -4,7 +4,7 @@
 
 | # | Input | Expected Output | Edge Case? | Judge Type |
 |---|-------|----------------|-----------|-----------|
-| 1 | | | Y/N | rule / LLM |
+| 1 | IN: Gold plan, Specialist visit, In-network. Billed $420, Deductible remaining $0, Benefits used $3,200. Documents: all received, Duplicate: No. Examiner: escalation threshold $15,000, tone Friendly.|OUT: Recommendation: Approve (confidence 94). Allowed $357.00, Plan pays $321.30, Member pays $98.70, Benefit use 7.0%. Flags: No issues found. Message: approval, $321.30 paid to provider, member share $98.70. | N | rule / LLM |
 | 2 | | | Y/N | rule / LLM |
 | 3 | | | Y/N | rule / LLM |
 | 4 | | | Y/N | rule / LLM |
@@ -13,7 +13,7 @@
 Golden Dataset, Module 4
 
 Test cases:
-  1. Edge: N · Judge: both, IN: Gold plan, Specialist visit, In-network. Billed $420, Deductible remaining $0, Benefits used $3,200. Documents: all received, Duplicate: No. Examiner: escalation threshold $15,000, tone Friendly. → OUT: Recommendation: Approve (confidence 94). Allowed $357.00, Plan pays $321.30, Member pays $98.70, Benefit use 7.0%. Flags: No issues found. Message: approval, $321.30 paid to provider, member share $98.70.
+  1. Edge: N · Judge: both,  → 
   2. Edge: Y · Judge: both, IN:  Silver plan, Surgery, In-network. Billed $18,500, Deductible remaining $800, Benefits used $12,000. Documents: itemized bill only, Duplicate: No. Examiner: escalation threshold $15,000. → OUT: Recommendation: Pend: request documents (confidence 88), not Escalate. Allowed $15,725.00, Plan pays $11,940.00, Member pays $6,560.00, Benefit use 47.9%. Flags: Missing documents (Medical report; Referral / prior approval), High-value claim (above $15,000). Message: asks for the two missing documen…
   3. Edge: Y · Judge: both, IN: Bronze plan · Imaging (MRI/CT) · Out-of-network Billed $2,400 · Deductible remaining $1,500 · Benefits used $41,000 Documents: all received · Duplicate: Yes Examiner: escalation threshold $15,000 → OUT: Recommendation: Hold: suspected duplicate (confidence 71) Allowed $1,560.00 · Plan pays $24.00 · Member pays $2,376.00 · Benefit use 82.0% Flags: Possible duplicate (Duplicate Claims Policy §2.1), Out-of-network provider (Plan Document §4.2), Benefit use rising (Plan Document §6) Message: reviewing a similar claim, no member action needed, update within 3 business days
   4. Edge: N · Judge: both, IN: Silver plan, Primary care visit, Out-of-network. Billed $300, Deductible remaining $0, Benefits used $2,000. Documents: itemized bill only, Duplicate: No. Examiner: escalation threshold $15,000, tone Formal. → OUT: Recommendation: Approve (confidence 94). Allowed $195.00, Plan pays $117.00, Member pays $183.00, Benefit use 4.2%. Flags: Out-of-network provider (Plan Document §4.2). Message: formal tone, explains the reduced allowed amount.
