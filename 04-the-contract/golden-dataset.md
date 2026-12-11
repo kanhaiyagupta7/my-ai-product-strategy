@@ -42,18 +42,21 @@ Dataset health
 
 **Approach:** The AI should not just provide an answer. It should communicate how reliable that answer is, explain what influenced it, and give users control when reliability is insufficient.
 
-**Confident (>90%):** Green confidence indicator confidence indicator	
+**Confident (>90%):** 
+UI behavior - Green confidence indicator
 What AI is allowed to say - Present an answer with supporting evidence	
 User action  -Accept or correct
 
-**Uncertain (50-90%):** UI behavior  - Amber uncertainty indicator	
+**Uncertain (50-90%):** 
+UI behavior  - Amber uncertainty indicator	
 What AI is allowed to say -  Present a tentative answer and explain uncertainty	
 User action  - Review, edit, or override
 
-**Not confident (<50%):** UI behavior Red low-confidence indicator	
+**Not confident (<50%):** 
+
+UI behavior Red low-confidence indicator	
 What AI is allowed to say - Avoid presenting an unverified answer as fact	
 User action  -Human review before proceeding
-
 **User control surface:** 
 
 - Users adjust the confidence threshold
