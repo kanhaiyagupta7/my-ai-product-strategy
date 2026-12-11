@@ -75,7 +75,18 @@ User action  -Human review before proceeding
 | Drift velocity |under 0.5% accuracy decline per 4 weeks. | the 4-week trend of the weekly audit accuracy, plus the mix of override reasons the prototype already logs: wrong amount, document actually received, not a duplicate, policy exception approved. A rising "wrong amount" share usually means a plan document or fee schedule changed.| above 1% per 4 weeks (0.5–1% is "watch").|
 
 ## HITL Architecture
-<!-- When does a human step in? What's the escalation path? -->
+Trigger:
+Every recommendation needs an examiner to accept or override it. Nothing is paid automatically.
+A claim over the examiner's escalation threshold goes to senior review.
+Suspected duplicates are held, including those caught by the cross-examiner check.
+Any claim where the payment would pass the annual maximum, or where a math or citation check fails, is held.
+Confidence below 80% or a detected injection attempt (A1) is flagged.
+
+Reviewer: 
+the claims examiner handles first-line review and duplicate holds. A senior reviewer takes Escalate cases, per the Authority Limits Matrix. A senior examiner runs the weekly 100-claim audit. The product owner reviews the override log monthly.
+
+Feedback loop: 
+yes. Each override is logged with its reason, and it already lowers confidence on that recommendation for every examiner, so learning is shared while preferences stay personal. The senior examiner confirms which overrides were real AI errors and which were legitimate policy exceptions. Confirmed errors become new golden cases, growing the set from 13 toward 150 and rerun before every release. That is the data flywheel from Module 2.
 
 ## Red-Team Findings
 *What failure mode did your partner find that you missed?*
