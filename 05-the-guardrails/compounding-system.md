@@ -21,6 +21,7 @@ Measure confidence: set the tiers weekly from real override rates.
 <!-- How does knowledge flow across teams and domains? Where does it silo? -->
 
 **How knowledge flows:** 
+
 Policy to claim: one knowledge base (plan terms, duplicate policy, document rules, authority limits) feeds every recommendation, with citations.
 
 Examiner to examiner: the duplicate check and override confidence are shared across the team.
@@ -28,6 +29,7 @@ Examiner to examiner: the duplicate check and override confidence are shared acr
 Examiner to lead: Team insights show pend rates and override trends.
 
 **Where it silos:** 
+
 Session-only memory: the duplicate check and override log vanish after the session.
 
 Unvalidated overrides: they never reach the golden set, and policy exceptions are mixed in with AI errors.
