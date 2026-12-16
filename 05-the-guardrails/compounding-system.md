@@ -62,17 +62,31 @@ One customer, one domain: no pattern sharing across customers or into pharmacy o
 
 **Audit cadence:** Daily, Payment math, citation existence, message-amount match, latency alerts (Engineering on-call). Daily, Acceptance and override rates (Claims team lead). Weekly, 100-claim audit; confirm which overrides were real AI errors and add them to the golden set; rerun golden set (Senior examiner).
 
-**Regulatory exposure (EU AI Act / other):** HIPAA, because the data is protected health information.                        
+**Regulatory exposure (EU AI Act / other):**
+
+HIPAA, because the data is protected health information.                        
 State unfair claims settlement practices acts.. Risk tier: high. Controls: Human approval on every recommendation, and no automatic denial or payment.
+
+Risk tier: high.
+
+Controls in place
+
+Human approval on every recommendation, and no automatic denial or payment.
+
 Payment math in code, not in the model.
+
 Cited findings, checked against the knowledge base.
+
 A full log of inputs, outputs and overrides..
 
 ## Agent Topology
 
 Triage (Small model): Can extract fields, check documents and duplicates, score confidence and route the claim. Can't recommend payment or send messages. Approval owner: Claims team lead.
+
 Recommendation (Mid model): Can recommend Approve, Pend or Hold with cited findings. Can't deny, pay or contact members. Approval owner: Examiner.
+
 Deep review (Frontier model): Can analyze high-value, conflicting or exception claims and recommend Escalate. Can't approve above authority limits or release payment. Approval owner: Senior reviewer.
+
 Message drafter (Small model): Can draft member messages. Can't send them. Approval owner: Examiner.
 
 ## Shadow AI Audit
