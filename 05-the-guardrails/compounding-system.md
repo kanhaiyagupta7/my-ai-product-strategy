@@ -96,7 +96,7 @@ Shadow AI Audit (user-side), Module 5
 
 ## Discover
 |WORKAROUND	|SIGNAL SOURCE|	SIGNAL TYPE	|FREQ	|$/MO	|DECISION|
-|------|-------|--------|-----------|--------|
+|------|-------|--------|-----------|--------|--------|
 - Paste long medical reports into a general AI chat to summarize them | source: Support ticket | signal: Workflow gap | freq: H | spend: $500/mo | decision: Build
 - Look up CPT/ICD codes and billing terms in Google or an AI chat | source: Support ticket | signal: Capability gap | freq: L | spend: $0/mo | decision: Build
 - Search plan documents and fee schedules in shared drives | source: Support ticket | signal: Workflow gap | freq: M | spend: $$150	/mo | decision: Partner
