@@ -50,6 +50,30 @@ One customer, one domain: no pattern sharing across customers or into pharmacy o
 
 ## Agent Topology
 <!-- If using agents: what can each agent do? What can't it do? Who approves what? -->
+<!-- Governance Policy, ClaimPilot, an AI copilot that helps health-plan claims examiners review medical claims. -->
+
+## Governance Policy
+
+**Scope:** AI recommendations (Approve, Pend, Hold, Escalate) with confidence and cited findings; duplicate and missing-document checks; draft member messages; override and feedback logging. Users are claims examiners, senior reviewers and team leads. Excludes: coverage or medical-necessity decisions, denials, payment release, fraud investigations, appeals, pricing and underwriting, pharmacy and other claim types, member-facing chat, and use outside the US.
+
+**Autonomy boundaries:** Act on any recommendation, even at 94% confidence, human approval required. Deny a claim or reduce a benefit, never auto. Check for missing documents and duplicates, show flags and citations, auto.
+
+**Escalation triggers:** Billed amount above the examiner's escalation threshold (for example $15,000) goes to senior review. Duplicate flag, including a cross-examiner match, puts the claim on Hold. A required document is missing, so the claim is set to Pend. Confidence is below 80%, or below 50% (then no recommendation is shown).
+
+**Audit cadence:** Daily, Payment math, citation existence, message-amount match, latency alerts (Engineering on-call). Daily, Acceptance and override rates (Claims team lead). Weekly, 100-claim audit; confirm which overrides were real AI errors and add them to the golden set; rerun golden set (Senior examiner).
+
+**Regulatory exposure (EU AI Act / other):** HIPAA, because the data is protected health information.                        
+State unfair claims settlement practices acts.. Risk tier: high. Controls: Human approval on every recommendation, and no automatic denial or payment.
+Payment math in code, not in the model.
+Cited findings, checked against the knowledge base.
+A full log of inputs, outputs and overrides..
+
+## Agent Topology
+
+Triage (Small model): Can extract fields, check documents and duplicates, score confidence and route the claim. Can't recommend payment or send messages. Approval owner: Claims team lead.
+Recommendation (Mid model): Can recommend Approve, Pend or Hold with cited findings. Can't deny, pay or contact members. Approval owner: Examiner.
+Deep review (Frontier model): Can analyze high-value, conflicting or exception claims and recommend Escalate. Can't approve above authority limits or release payment. Approval owner: Senior reviewer.
+Message drafter (Small model): Can draft member messages. Can't send them. Approval owner: Examiner.
 
 ## Shadow AI Audit
 
