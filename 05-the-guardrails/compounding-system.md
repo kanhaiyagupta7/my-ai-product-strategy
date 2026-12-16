@@ -4,25 +4,12 @@
 
 | Loop | Input | Output | Compounds? | Status |
 |------|-------|--------|-----------|--------|
-| Examiner feedback (assumed name)| examiner accept and override actions, each with a reason (wrong amount, document actually received, not a duplicate, policy exception approved, other).| a lower confidence on that recommendation for every examiner, and, once a senior examiner confirms the override was a real AI error, a new golden test case. That grows the set from 13 toward 150 and tunes the routing rules.| Y| broken  |
-| Cross-domain transfer|the claims workflow patterns learned in medical claims: duplicate detection, missing-document checks, tiered escalation by dollar threshold, and the golden test set and judges. | a pre-built starting version for an adjacent domain such as pharmacy/PBM claims, dental or vision. That means days instead of months to reach a working copilot, with a smaller golden set to start.| N | missing |
-| Network intelligence| anonymized signals across examiners, teams and customers: duplicate matches, provider billing patterns, document anomalies, and override reasons.| shared early warnings, for example a provider whose claims are repeatedly split to dodge the escalation threshold (the claim-splitting gap from the red-team findings), plus benchmark thresholds and duplicate detection that improves as the network grows.| Y| active  |
-
-**Broken loop identified by partner:**
-**Fix plan:**
-
-## Context Connectivity
-<!-- How does knowledge flow across teams and domains? Where does it silo? -->
-
-## Feedback Loops
-
-| Loop | Input | Output | Compounds? | Status |
-|------|-------|--------|-----------|--------|
 | Recursive Learning | examiner accept and override actions, each with a reason (wrong amount, document actually received, not a duplicate, policy exception approved, other). | a lower confidence on that recommendation for every examiner, and, once a senior examiner confirms the override was a real AI error, a new golden test case. That grows the set from 13 toward 150 and tunes the routing rules. | Y | broken |
 | Cross-Domain Transfer | the claims workflow patterns learned in medical claims: duplicate detection, missing-document checks, tiered escalation by dollar threshold, and the golden test set and judges. | a pre-built starting version for an adjacent domain such as pharmacy/PBM claims, dental or vision. That means days instead of months to reach a working copilot, with a smaller golden set to start. | N | missing |
 | Network Intelligence | anonymized signals across examiners, teams and customers: duplicate matches, provider billing patterns, document anomalies, and override reasons. | shared early warnings, for example a provider whose claims are repeatedly split to dodge the escalation threshold (the claim-splitting gap from the red-team findings), plus benchmark thresholds and duplicate detection that improves as the network grows. | Y | active |
 
 **Broken loop identified by partner:** Loop 1, examiner feedback. It doesn't compound yet:  Every override lowers confidence for all examiners without checking the override was right, so bad overrides could poison the system. Confidence is fixed per outcome (94, 88, 82, 71), not measured. Confirmed corrections never become golden test cases.
+
 **Fix plan:** FIX PLAN: Monday morning
 Review before learning: an override affects shared confidence only after a senior examiner confirms it as a real AI error, in a weekly 30-minute review.
 Count only AI errors: policy exceptions and data problems are logged but don't change confidence.
