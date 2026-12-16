@@ -121,7 +121,7 @@ Integrate with the existing fraud and special-investigations analytics tool for 
 call transcription. Revisit if more than 25% of examiners use it.
 
 ## Roadmap Brief
-Based on your audit: 4 user-side workarounds discovered.
+audit: 4 user-side workarounds discovered.
 Decisions: 2 build · 1 partner · 1 ignore · 0 TBD.
 Estimated adjacent spend: $850/mo across surveyed users.
 Dominant signal: Workflow gap.
