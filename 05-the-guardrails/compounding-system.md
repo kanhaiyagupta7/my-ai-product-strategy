@@ -123,12 +123,18 @@ Integrate with the existing fraud and special-investigations analytics tool for 
 call transcription. Revisit if more than 25% of examiners use it.
 
 ## Roadmap Brief
-Based on your audit: 5 user-side workarounds discovered.
-Decisions: 3 build · 1 partner · 1 ignore · 0 TBD.
-Estimated adjacent spend: $1100/mo across surveyed users.
-Dominant signal: Workflow gap.
+Based on  audit: 
+5 user-side workarounds discovered.
+Decisions: 
+3 build · 1 partner · 1 ignore · 0 TBD.
+Estimated adjacent spend:
+$1100/mo across surveyed users.
+Dominant signal: 
+Workflow gap.
 
-Recommended next step: Workflow gaps dominate, your users are stitching your product into multi-step pipelines. Strongest near-term move is partner integrations with the AI tools they already chain in.
+Recommended next step: 
+
+Workflow gaps dominate, your users are stitching your product into multi-step pipelines. Strongest near-term move is partner integrations with the AI tools they already chain in.
 
 Sequence the Build column by frequency × strategic relevance. Confirm Partner candidates with the external tools' partnership teams. Re-run this audit each quarter, workarounds shift fast.
 
