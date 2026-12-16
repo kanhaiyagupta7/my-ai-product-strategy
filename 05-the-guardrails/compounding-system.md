@@ -101,13 +101,15 @@ Shadow AI Audit (user-side), Module 5
 |Look up CPT/ICD codes and billing terms in Google or an AI chat | source: Support ticket | signal: Capability gap | freq: L | spend: $0/mo | decision: Build
 |Search plan documents and fee schedules in shared drives | source: Support ticket | signal: Workflow gap | freq: M | spend: $$150	/mo | decision: Partner
 |Transcribe and summarize member or provider calls with meeting-notes AI | source: Sales call | signal: Capability gap | freq: M | spend: $$200	/mo | decision: Ignore
+| Part-time and overflow examiners use a general AI chat instead of a $200 ClaimPilot seat | source: Sales call | signal: Pricing gap | freq: M | spend: $$250/mo | decision: Build|
+
 
 ## Pattern Assessment
-- Workarounds found: 4
-- Build candidates: 2
+- Workarounds found: 5
+- Build candidates: 3
 - Partner candidates: 1
 - Ignore decisions: 1
-- Adjacent spend: $850/mo
+- Adjacent spend: $1100/mo
 - Dominant signal: Workflow gap
 
 ## Action Plan
@@ -121,15 +123,14 @@ Integrate with the existing fraud and special-investigations analytics tool for 
 call transcription. Revisit if more than 25% of examiners use it.
 
 ## Roadmap Brief
-audit: 4 user-side workarounds discovered.
-Decisions: 2 build · 1 partner · 1 ignore · 0 TBD.
-Estimated adjacent spend: $850/mo across surveyed users.
+Based on your audit: 5 user-side workarounds discovered.
+Decisions: 3 build · 1 partner · 1 ignore · 0 TBD.
+Estimated adjacent spend: $1100/mo across surveyed users.
 Dominant signal: Workflow gap.
 
 Recommended next step: Workflow gaps dominate, your users are stitching your product into multi-step pipelines. Strongest near-term move is partner integrations with the AI tools they already chain in.
 
 Sequence the Build column by frequency × strategic relevance. Confirm Partner candidates with the external tools' partnership teams. Re-run this audit each quarter, workarounds shift fast.
-
 
 
 | Tool | Owner | Risk Level | Decision |
