@@ -22,14 +22,20 @@ Measure confidence: set the tiers weekly from real override rates.
 
 **How knowledge flows:** 
 Policy to claim: one knowledge base (plan terms, duplicate policy, document rules, authority limits) feeds every recommendation, with citations.
+
 Examiner to examiner: the duplicate check and override confidence are shared across the team.
+
 Examiner to lead: Team insights show pend rates and override trends.
 
 **Where it silos:** 
 Session-only memory: the duplicate check and override log vanish after the session.
+
 Unvalidated overrides: they never reach the golden set, and policy exceptions are mixed in with AI errors.
+
 Senior decisions stay with seniors: Escalate outcomes never reach first-line examiners or the AI.
+
 Manual policy updates: a plan or fee-schedule change isn't pushed to the knowledge base, so drift goes unnoticed.
+
 One customer, one domain: no pattern sharing across customers or into pharmacy or dental.
 
 ## Governance Policy
