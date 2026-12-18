@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-powered PBM Claims Assistant, Board Pitch</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+body {
+  font-family: 'Saans', -apple-system, sans-serif;
+  background: #07162C;
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  padding: 80px 60px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  background: radial-gradient(ellipse at 30% 40%, rgba(57,210,192,0.18) 0%, #07162C 60%);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+section.visible { opacity: 1; transform: translateY(0); }
+section.centered { align-items: center; text-align: center; }
+section.centered .inner { text-align: center; }
+
+.inner { max-width: 920px; width: 100%; }
+
+h1, h2 { font-family: 'Saans', sans-serif; }
+h1 { font-size: 56px; font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 12px; }
+h2 { font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 24px; line-height: 1.15; }
+.section-label {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 3px;
+  color: #39d2c0; margin-bottom: 14px; font-weight: 700;
+  font-family: 'Antarctican Mono', monospace;
+}
+
+.body { font-size: 19px; line-height: 1.7; color: #ffffff; max-width: 780px; }
+.body strong { color: #fff; font-weight: 700; }
+.body em { color: #5fe6d4; font-style: normal; font-weight: 600; }
+.body code {
+  background: rgba(57,210,192,0.12); padding: 2px 8px; border-radius: 4px;
+  font-size: 0.9em; color: #5fe6d4; font-family: 'Antarctican Mono', monospace;
+}
+.body a { color: #5fe6d4; }
+
+/* Hero */
+.hero { justify-content: center; align-items: center; text-align: center; }
+.hero-inner { max-width: 880px; }
+.hero-eyebrow {
+  font-family: 'Antarctican Mono', monospace;
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: #39d2c0;
+  padding: 6px 16px;
+  border: 1px solid rgba(57,210,192,0.3);
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 28px;
+}
+.hero h1 { font-size: 64px; margin-bottom: 28px; }
+.hero-thesis {
+  font-family: 'Saans', sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.45;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.hero-thesis strong { font-weight: 700; }
+.hero-thesis em { color: #5fe6d4; font-style: normal; font-weight: 600; }
+.scroll-hint {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  font-size: 13px; color: #ffffff;
+  animation: pulse 2s ease infinite;
+}
+.scroll-hint span { display: block; font-size: 18px; margin-top: 4px; }
+@keyframes pulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+/* Risk grid */
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 8px;
+}
+.risk-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid #f87171;
+  border-radius: 10px;
+  padding: 22px 22px;
+}
+.risk-card:nth-child(2) { border-left-color: #f0c040; }
+.risk-card:nth-child(3) { border-left-color: #60a5fa; }
+.risk-label {
+  font-family: 'Antarctican Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #f87171; margin-bottom: 12px;
+}
+.risk-card:nth-child(2) .risk-label { color: #f0c040; }
+.risk-card:nth-child(3) .risk-label { color: #60a5fa; }
+.risk-body { font-size: 15px; line-height: 1.6; color: #ffffff; }
+.risk-body strong { color: #fff; }
+.risk-body em { color: #ffffff; font-style: italic; font-weight: 400; }
+.risk-body code {
+  background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 3px;
+  font-size: 0.85em; font-family: 'Antarctican Mono', monospace; color: #ffffff;
+}
+
+/* Ask body */
+.ask-body {
+  font-size: 22px;
+  line-height: 1.65;
+  color: #fff;
+  max-width: 760px;
+  margin: 0 auto;
+  font-weight: 500;
+}
+.ask-body strong { color: #5fe6d4; }
+.ask-body em { color: #ffffff; font-style: normal; font-weight: 400; }
+
+/* Note cards (presenter notes) */
+.note-card {
+  background: rgba(57,210,192,0.06);
+  border: 1px solid rgba(57,210,192,0.18);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 14px auto;
+  max-width: 780px;
+  text-align: left;
+}
+.note-label {
+  font-family: 'Antarctican Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #39d2c0; margin-bottom: 10px;
+}
+.note-body {
+  font-size: 17px; line-height: 1.65; color: #ffffff;
+}
+.note-body strong { color: #fff; }
+.note-body em { color: #5fe6d4; font-style: normal; }
+
+/* Lead pull-quote on narrative slides */
+.lead {
+  font-family: 'Saans', sans-serif;
+  font-size: 28px; font-weight: 600;
+  color: #fff; line-height: 1.35;
+  margin: 0 0 22px; max-width: 860px;
+  letter-spacing: -0.01em;
+}
+.lead em { color: #5fe6d4; font-style: normal; font-weight: 700; }
+.lead strong { color: #fff; font-weight: 800; }
+
+/* Cover credentials strip */
+.cover-strip {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-top: 32px;
+}
+.cover-pill {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12px; color: #ffffff;
+  font-family: 'Antarctican Mono', monospace;
+}
+.cover-pill .cp-label {
+  color: #39d2c0; text-transform: uppercase;
+  font-weight: 700; margin-right: 8px;
+  letter-spacing: 1px;
+}
+
+/* Inline tag (e.g. "top threat" badge under a body slide) */
+.inline-tag {
+  display: inline-flex; align-items: baseline; gap: 10px;
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.22);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 22px;
+  font-family: 'Antarctican Mono', monospace;
+  font-size: 13px; color: #fff;
+}
+.inline-tag .it-label {
+  color: #f87171; text-transform: uppercase; font-weight: 700;
+  font-size: 11px; letter-spacing: 1.5px;
+}
+
+/* Stat tiles, used in Economics + as building block */
+.stat-strip {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-top: 26px; max-width: 820px;
+}
+.stat-tile {
+  flex: 1 1 180px;
+  background: rgba(57,210,192,0.06);
+  border: 1px solid rgba(57,210,192,0.20);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.stat-label {
+  font-family: 'Antarctican Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #5fe6d4; margin-bottom: 8px;
+}
+.stat-value {
+  font-family: 'Saans', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: #fff; line-height: 1.15;
+  word-break: break-word;
+}
+.stat-detail {
+  font-size: 12px; color: #ffffff;
+  margin-top: 6px; line-height: 1.4;
+}
+
+/* Roadmap glance, three horizon columns */
+.roadmap-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 8px;
+}
+.horizon-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-top: 3px solid #39d2c0;
+  border-radius: 10px;
+  padding: 22px 22px;
+}
+.horizon-card:nth-child(2) { border-top-color: #f0c040; }
+.horizon-card:nth-child(3) { border-top-color: #60a5fa; }
+.horizon-label {
+  font-family: 'Antarctican Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #39d2c0; margin-bottom: 4px;
+}
+.horizon-card:nth-child(2) .horizon-label { color: #f0c040; }
+.horizon-card:nth-child(3) .horizon-label { color: #60a5fa; }
+.horizon-title {
+  font-family: 'Saans', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: #fff; margin-bottom: 14px;
+}
+.horizon-list { list-style: none; padding: 0; margin: 0; }
+.horizon-list li {
+  font-size: 14px; color: #ffffff; line-height: 1.5;
+  padding: 8px 0 8px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+}
+.horizon-list li:before {
+  content: '·'; position: absolute;
+  left: 4px; top: 6px;
+  color: #39d2c0; font-weight: 900; font-size: 16px;
+}
+.horizon-card:nth-child(2) .horizon-list li:before { color: #f0c040; }
+.horizon-card:nth-child(3) .horizon-list li:before { color: #60a5fa; }
+.horizon-list li:last-child { border-bottom: none; }
+.horizon-list .horizon-more {
+  color: #ffffff; font-style: italic;
+  font-size: 13px;
+}
+.horizon-list .horizon-more:before { content: ''; }
+.horizon-empty { font-size: 13px; color: #ffffff; font-style: italic; }
+
+/* Ask slide, three big stat tiles + supporting prose */
+.ask-stats {
+  display: flex; gap: 18px; flex-wrap: wrap;
+  justify-content: center;
+  margin: 12px auto 28px;
+  max-width: 920px;
+}
+.ask-tile {
+  flex: 1 1 220px;
+  background: linear-gradient(135deg, rgba(57,210,192,0.12) 0%, rgba(18,65,176,0.10) 100%);
+  border: 1px solid rgba(57,210,192,0.30);
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+}
+.ask-tile-label {
+  font-family: 'Antarctican Mono', monospace;
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #5fe6d4; margin-bottom: 12px;
+}
+.ask-tile-value {
+  font-family: 'Saans', sans-serif;
+  font-size: 38px; font-weight: 800;
+  color: #fff; line-height: 1.1;
+  word-break: break-word;
+}
+.ask-context {
+  font-size: 16px; color: #ffffff;
+  font-style: italic;
+  max-width: 680px; margin: 0 auto 24px;
+}
+.ask-supporting {
+  font-size: 16px; color: #ffffff;
+  line-height: 1.65;
+  max-width: 760px; margin: 0 auto;
+  text-align: left;
+  padding: 18px 22px;
+  background: rgba(255,255,255,0.03);
+  border-left: 3px solid #5fe6d4;
+  border-radius: 0 8px 8px 0;
+}
+.ask-supporting strong { color: #fff; }
+.ask-supporting em { color: #5fe6d4; font-style: normal; font-weight: 600; }
+
+/* Q&A */
+.qa-inner h1 { font-size: 96px; color: #39d2c0; }
+.qa-inner .subtitle { font-size: 22px; color: #ffffff; margin-top: 8px; }
+
+/* Nav dots + progress bar */
+.nav-dots {
+  position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 6px; z-index: 100;
+}
+.nav-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #333; border: none; cursor: pointer;
+  transition: all 0.3s; position: relative;
+}
+.nav-dot.active { background: #39d2c0; box-shadow: 0 0 8px rgba(57,210,192,0.5); transform: scale(1.4); }
+.nav-dot:hover { background: rgba(57,210,192,0.7); }
+.nav-dot .tooltip {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  background: #0c2244; color: #ffffff; padding: 4px 10px; border-radius: 6px;
+  font-size: 11px; white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s; border: 1px solid rgba(57,210,192,0.2);
+  font-family: 'Antarctican Mono', monospace;
+}
+.nav-dot:hover .tooltip { opacity: 1; }
+
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 100;
+  background: linear-gradient(90deg, #1241B0, #39d2c0);
+  transition: width 0.3s ease;
+}
+
+.help-hint {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; color: #ffffff; font-family: 'Antarctican Mono', monospace;
+  opacity: 0.6; pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  section { padding: 60px 24px 40px; }
+  .hero h1 { font-size: 44px; }
+  .hero-thesis { font-size: 20px; }
+  h2 { font-size: 30px; }
+  .lead { font-size: 22px; }
+  .risk-grid, .roadmap-grid { grid-template-columns: 1fr; }
+  .ask-stats { flex-direction: column; }
+  .ask-tile-value { font-size: 32px; }
+  .stat-value { font-size: 24px; }
+  .nav-dots { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" style="width:0%;"></div>
+<nav class="nav-dots" id="navDots"></nav>
+
+
+    <section class="hero" data-title="Cover">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">Pitching to: Founders / Funding Committee</div>
+        <h1>AI-powered PBM Claims Assistant</h1>
+        <p class="hero-thesis">ClaimPilot gives PBM claims examiners a recommended decision with cited reasons, so they clear claims faster, and we will know within weeks whether it does that without raising audit errors.</p>
+        <div class="cover-strip"><div class="cover-pill"><span class="cp-label">Confidence</span>_(add: H / M / L)_</div><div class="cover-pill"><span class="cp-label">Threat</span>**Vector:**</div><div class="cover-pill"><span class="cp-label">Target</span>93%, meaning the AI's recommendation matches a senior examiner's decision. That sits in the defensible 90–95% band</div></div>
+        <div class="scroll-hint">Scroll <span>&#8595;</span></div>
+      </div>
+    </section>
+
+    <section data-title="Why Now">
+      <div class="inner">
+        <div class="section-label">The Case · 1 of 3</div>
+        <h2>Why now</h2>
+        <div class="lead">[GAP: the strategy has no market-timing evidence.</div>
+        <div class="body">The only market signal on file is that peers charge $2-5 per claim, and we plan to charge about $0.31. Before pitching, name what changed in the last 6-12 months (model cost, accuracy, or a buyer pain point). Without that, "why now" is the weakest part of this pitch.]</div>
+      </div>
+    </section>
+
+    <section data-title="What's Defensible">
+      <div class="inner">
+        <div class="section-label">The Case · 2 of 3</div>
+        <h2>What's defensible</h2>
+        <div class="lead">We don't claim a moat today.</div>
+        <div class="body">The defensible asset we are building is examiner override data: each override carries a reason code, and the team's confidence scores and cross-examiner duplicate catches improve with every claim reviewed. This only compounds after a pilot, so it is a hypothesis, not a fact. Data flywheel score and top encroachment threat are blank in the strategy. Model vendor portability is partial: a swap would take weeks, not 48 hours, until we build an eval set and an abstraction layer.</div>
+        <div class="inline-tag"><span class="it-label">Top threat</span>**Vector:**</div>
+      </div>
+    </section>
+
+    <section data-title="The Economics">
+      <div class="inner">
+        <div class="section-label">The Case · 3 of 3</div>
+        <h2>The economics</h2>
+        <div class="lead">$0.31 per claim effective price at 800 claims ($200 per user per month, 500 claims included, $0.15 per claim after that), against $2-5 for peers.</div>
+        <div class="body">That gap is either an advantage or a sign we are underpricing, and we haven't tested which. [GAP: AI cost per claim, gross margin and break-even are all blank, so we cannot say yet whether this makes money.] First task: measure cost per claim on the prototype, then stress-test at 10x volume and 2-3x inference cost.</div>
+        <div class="stat-strip"><div class="stat-tile"><div class="stat-label">Gross margin</div><div class="stat-value">**Pricing Model:**</div><div class="stat-detail">vs **Gross Margin (AI-adjusted):** pre-AI</div></div><div class="stat-tile"><div class="stat-label">AI COGS / unit</div><div class="stat-value">**Cascading Strategy:**</div></div><div class="stat-tile"><div class="stat-label">Break-even</div><div class="stat-value">## The Contract</div><div class="stat-detail">M4</div></div></div>
+      </div>
+    </section>
+
+    <section data-title="The Risks">
+      <div class="inner">
+        <div class="section-label">The Risks</div>
+        <h2>What could break this</h2>
+        <div class="risk-grid">
+          <div class="risk-card">
+            <div class="risk-label">Trust / Failure</div>
+            <div class="risk-body">Our reliability target is 93% agreement with a senior examiner, but the golden dataset is 10 rows (3 adversarial), which cannot support that number. Expanding it to 200+ rows is the first reliability task. The front-page failure is a wrong dollar amount reaching a member, or a duplicate claim paid. The controls are daily payment-math and message-amount checks, citation checks, and a rule that nothing is paid or denied without an examiner's approval. [GAP: the failure-mode register is empty; we have not yet recorded the failure our partner found.]</div>
+          </div>
+          <div class="risk-card">
+            <div class="risk-label">Scale / Governance</div>
+            <div class="risk-body">Three things break at 10x. First, one examiner's overrides lower confidence for the whole team, so a single outlier can skew everyone; we need a minimum sample or lead approval before shared adjustments apply. Second, the data is PHI, so HIPAA review and vendor agreements must pass before any real claims data is used. Third, nobody has run the shadow-AI audit of examiners' workarounds yet. Autonomy boundaries are designed (no auto-deny, no auto-pay) but not yet verified by test.</div>
+          </div>
+          <div class="risk-card">
+            <div class="risk-label">Competitive</div>
+            <div class="risk-body">[GAP: no competitive threat is named, so no competitive kill criterion exists.] The kill criteria we do have are on the product: we stop if audit errors rise while speed improves, if examiners override heavily and say they redo the checks anyway, or if only simple claims benefit and complex claims (the costly ones) do not.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="centered" data-title="The Ask">
+      <div class="inner">
+        <div class="section-label">The Ask</div>
+        <h2>What we're asking for</h2>
+        
+        
+        <div class="ask-supporting">[GAP: dollars, headcount and time horizon were not specified, and I won't invent them. Fill in three lines: (1) the amount for a 6-week test, (2) who works on it, (3) what pauses if you are funded. Suggested scope: a shadow pilot on historical claims, simple and complex, plus a 200+ row golden dataset and a cost-per-claim measurement. This carries no production or PHI risk, so it is the cheapest test of the bet. Weeks 1-4 of the roadmap already cover it. Stop at week 6 if the kill criteria trigger.]<br><br>Coaching notes</div>
+      </div>
+    </section>
+
+      <section class="centered" data-title="Presenter Notes">
+        <div class="inner">
+          <div class="section-label">Presenter Notes</div>
+          <h2>Before you walk in</h2>
+          
+            <div class="note-card">
+              <div class="note-label">Open with</div>
+              <div class="note-body">"We want to spend six weeks and a small amount of money to find out whether an AI copilot makes claims examiners faster without making them wrong, and we've written down the results that would make us stop."</div>
+            </div>
+          
+            <div class="note-card">
+              <div class="note-label">If you only get 60 seconds</div>
+              <div class="note-body">ClaimPilot recommends a claim decision with cited reasons, the examiner signs off, and we test it on historical claims before touching live ones.<br>Biggest risk: our accuracy target of 93% is backed by only 10 test cases, so we'll build a 200+ row set first, and we stop if audit errors rise or complex claims see no benefit.<br>Ask: [amount, people, 6 weeks], to learn whether the bet survives.</div>
+            </div>
+          
+            <div class="note-card">
+              <div class="note-label">First question they'll ask</div>
+              <div class="note-body">"Why now, and what stops an incumbent claims platform from shipping this?" Answer: "We don't claim a moat yet; the pilot tests whether examiner override data becomes one, and we've set the stop line in advance." Have a real market-timing answer ready before you present, because the strategy doesn't supply one.<br><br>Two gaps beyond the template. First, this audience cares about "why this team", but the format has no slot for it. Add one line on your PBM domain and delivery experience. Second, the ask is the section this audience cares about most after timing, so fill it in before you pitch.</div>
+            </div>
+        </div>
+      </section>
+
+    <section class="centered" data-title="Q&amp;A">
+      <div class="inner qa-inner">
+        <h1>Q&amp;A</h1>
+        <p class="subtitle">Discussion</p>
+      </div>
+    </section>
+
+<div class="help-hint">↑ ↓ navigate · generated by Pitch Builder</div>
+
+<script>
+const sections = Array.from(document.querySelectorAll('section'));
+const navDotsContainer = document.getElementById('navDots');
+const progressBar = document.getElementById('progressBar');
+let currentIdx = 0;
+
+sections.forEach((sec, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'nav-dot';
+  dot.setAttribute('aria-label', sec.dataset.title || 'Slide ' + (i + 1));
+  const tip = document.createElement('span');
+  tip.className = 'tooltip';
+  tip.textContent = sec.dataset.title || ('Slide ' + (i + 1));
+  dot.appendChild(tip);
+  dot.addEventListener('click', () => sections[i].scrollIntoView({ behavior: 'smooth' }));
+  navDotsContainer.appendChild(dot);
+});
+
+const navDots = Array.from(document.querySelectorAll('.nav-dot'));
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      const idx = sections.indexOf(e.target);
+      if (idx >= 0) {
+        currentIdx = idx;
+        navDots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        progressBar.style.width = ((idx + 1) / sections.length * 100) + '%';
+      }
+    }
+  });
+}, { threshold: 0.5 });
+sections.forEach(s => io.observe(s));
+
+document.addEventListener('keydown', (e) => {
+  const key = e.key;
+  if (key === 'ArrowDown' || key === 'PageDown' || key === ' ') {
+    e.preventDefault();
+    const next = Math.min(currentIdx + 1, sections.length - 1);
+    sections[next].scrollIntoView({ behavior: 'smooth' });
+  } else if (key === 'ArrowUp' || key === 'PageUp') {
+    e.preventDefault();
+    const prev = Math.max(currentIdx - 1, 0);
+    sections[prev].scrollIntoView({ behavior: 'smooth' });
+  } else if (key === 'Home') {
+    e.preventDefault();
+    sections[0].scrollIntoView({ behavior: 'smooth' });
+  } else if (key === 'End') {
+    e.preventDefault();
+    sections[sections.length - 1].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+// Make the first section visible immediately so the hero doesn't start blank
+if (sections[0]) sections[0].classList.add('visible');
+</script>
+
+</body>
+</html>
